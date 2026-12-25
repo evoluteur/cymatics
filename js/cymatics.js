@@ -93,7 +93,8 @@ const circleFrequency = (n, s, radius) =>
 
 // --- mode shapes -------------------------------------------------------
 
-// Chladni's square plate with free edges. The classic figures are the
+// Chladni's square plate, in the classic cosine approximation (truly free
+// edges have no exact simple formula). The classic figures are the
 // zero set of cos(n pi x) cos(m pi y) - cos(m pi x) cos(n pi y): two
 // degenerate modes cancelling each other. "mix" sweeps that cancellation.
 const squareAmplitude = (m, n, mix, x, y) => {

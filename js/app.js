@@ -373,7 +373,7 @@ const modeLabel = () =>
 
 const shapeBlurb = () =>
   state.shape === "square"
-    ? "A square steel plate 1 mm thick, free at its edges. Two modes of the same frequency cancel each other, and the sand settles along the lines where the cancellation is exact."
+    ? "A square steel plate 1 mm thick, in the classic cosine approximation. Two modes of the same frequency cancel each other, and the sand settles along the lines where the cancellation is exact."
     : "A circular membrane fixed at its rim, like a drumhead. Each mode has a number of nodal diameters and a number of nodal circles, set by the zeros of a Bessel function.";
 
 const refreshPanel = () => {

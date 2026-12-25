@@ -13,7 +13,7 @@ Play a frequency and watch the sand settle into its Chladni figure. Everything o
 
 Drag the frequency slider and the plate jumps to whichever mode resonates nearest, plays that tone, and lets the sand find the figure. Two plates are available:
 
-- a **square steel plate** 1 mm thick, free at its edges — the plate Chladni himself bowed;
+- a **square steel plate** 1 mm thick, like the plates Chladni bowed, using the classic cosine approximation of its modes;
 - a **drumhead**, an ideal circular membrane fixed at its rim.
 
 The sand is a particle simulation, not a drawing. Each grain measures how far it is from the nearest nodal line, walks downhill, and is thrown about in proportion to how much the plate moves under it. It comes to rest where the plate does not move, which is exactly what sand does on a real plate.
@@ -32,7 +32,9 @@ two modes of the same frequency, superposed so that they cancel. The **Superposi
 
 The drumhead's modes are Bessel functions, `Jₙ(α·r)·cos(n·θ)`, giving *n* nodal diameters and *s* nodal circles. The Bessel functions are computed from their own series and their zeros are found by scanning for sign changes and bisecting, so no table of zeros is needed.
 
-The frequencies are the real ones for these idealised objects. A stiff plate obeys a fourth-order equation and rings in proportion to `m² + n²`; a membrane has tension but no stiffness and rings in proportion to the Bessel zero itself. Both are derived from the material constants at the top of [js/cymatics.js](https://github.com/evoluteur/cymatics/blob/main/js/cymatics.js):
+The cosine formula is an approximation: a plate with truly free edges has no exact simple formula for its modes. The cosines keep the edges level (zero slope) instead, so both the figures and the frequencies of the square plate differ somewhat from those of a free one.
+
+The frequencies are those of these idealised models. A stiff plate obeys a fourth-order equation and rings in proportion to `m² + n²`; a membrane has tension but no stiffness and rings in proportion to the Bessel zero itself. Both are derived from the material constants at the top of [js/cymatics.js](https://github.com/evoluteur/cymatics/blob/main/js/cymatics.js):
 
 ```js
 const PLATE = {
@@ -46,7 +48,7 @@ const MEMBRANE = {
 };
 ```
 
-A real plate of brass or glass, with its own thickness, mounting, and imperfections, will not match these numbers exactly. The shapes are the honest part; the frequencies are those of the model.
+A real plate of brass or glass, with its own thickness, mounting, and imperfections, will not match these numbers exactly. The drumhead's shapes are exact for an ideal membrane; the square plate's are approximate.
 
 ## Ernst Chladni
 
