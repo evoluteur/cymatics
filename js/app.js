@@ -273,23 +273,40 @@ const draw = () => {
   ctx.stroke();
 };
 
+// The sand moves in steps of 1/60 s whatever the refresh rate of the screen,
+// so a figure takes as long to form at 120 Hz as at 60 Hz. Each frame runs the
+// steps that are due, and never more than a few: time lost to a hidden tab or
+// a slow frame is dropped rather than caught up.
+const STEP_MS = 1000 / 60;
+const MAX_STEPS = 4;
+let last = null; // timestamp of the previous frame, null when starting
+let due = 0; // time not yet turned into steps
+
 // Once nothing has visibly moved for half a second the figure is formed, and
 // the loop goes to sleep until the plate, the sand, or the view changes.
 const STILL = 0.0002; // well under a pixel
-const STILL_FRAMES = 30;
+const STILL_STEPS = 30;
 let still = 0;
 
-const loop = () => {
-  const moved = state.render !== "field" ? shake() : 0;
+const loop = (now) => {
+  // The first frame always takes a step. The quarter step on top keeps the
+  // count even when frames arrive slightly early or late.
+  due = last === null ? STEP_MS * 1.25 : Math.min(due + now - last, STEP_MS * MAX_STEPS);
+  last = now;
+  while (due >= STEP_MS && still < STILL_STEPS) {
+    due -= STEP_MS;
+    const moved = state.render !== "field" ? shake() : 0;
+    still = moved < STILL ? still + 1 : 0;
+  }
   draw();
-  still = moved < STILL ? still + 1 : 0;
-  if (still >= STILL_FRAMES) running = false;
+  if (still >= STILL_STEPS) running = false;
   if (running) requestAnimationFrame(loop);
 };
 
 const start = () => {
   if (running) return;
   running = true;
+  last = null;
   requestAnimationFrame(loop);
 };
 
